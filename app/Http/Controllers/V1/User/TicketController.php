@@ -36,6 +36,7 @@ class TicketController extends Controller
                 } else {
                     $ticket['message'][$i]['is_me'] = true;
                 }
+                $ticket['message'][$i]->makeHidden('user_id');
             }
 
             return response(['data' => $ticket]);
